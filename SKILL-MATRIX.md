@@ -33,8 +33,11 @@ This is the competency inventory for the roles targeted by this handbook. It is 
 ## 1. Core systems and programming — P0
 
 ### Linux and operating systems
-- [ ] Filesystem hierarchy, mounts, inodes, symlinks, permissions, ownership, ACLs, umask
-- [ ] Users, groups, sudo, PAM basics, SSH keys and hardening
+- [ ] Filesystem hierarchy, mounts, inodes, hard links vs symbolic links, permissions, ownership, ACLs, umask
+- [ ] Users, groups, `su`/`su -`, `sudo`, `who`/`whoami`, PAM basics, SSH keys and hardening
+- [ ] Host identity and health: `uname`, `uptime`, load averages and resource interpretation
+- [ ] Remote administration: SSH sessions, key authentication, host verification, SCP transfers and troubleshooting
+- [ ] Safe shutdown/reboot: Linux guest commands vs cloud-provider stop, reboot and terminate operations
 - [ ] Processes, threads, signals, jobs, priorities, systemd, services and timers
 - [ ] CPU load, memory, swap, OOM killer, disk I/O, filesystem capacity
 - [ ] Logs: journald, syslog, log rotation, application logs
