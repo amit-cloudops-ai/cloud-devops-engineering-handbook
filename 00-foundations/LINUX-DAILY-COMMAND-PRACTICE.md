@@ -197,3 +197,33 @@ Add these to the recall checklist only after you have run and explained them:
 - [ ] I can explain what an inode stores and why inode exhaustion differs from disk-capacity exhaustion.
 - [ ] I can use `lsblk`, `df -h`, `df -i`, `du`, `findmnt` and `blkid` to inspect storage.
 - [ ] I can follow the `df` → `du` investigation sequence without deleting files blindly.
+
+
+---
+
+## Storage inspection mini-drill (introduced; output review pending)
+
+Run these read-only commands in Ubuntu WSL:
+
+```bash
+lsblk
+df -h
+df -i
+findmnt /
+du -h --max-depth=1 /home 2>/dev/null
+```
+
+Then answer:
+1. Which block devices and partitions are visible?
+2. Which filesystem contains the root directory?
+3. Which mounted filesystem has the highest percentage of used space?
+4. Is inode usage also high?
+5. Which directory under `/home` uses the most space?
+
+Do not run formatting, partitioning or deletion commands. Record the output and questions you could not answer in the learning log.
+
+Add these to the recall checklist only after you have run and explained them:
+- [ ] I can explain disk vs partition vs filesystem vs mount point.
+- [ ] I can explain what an inode stores and why inode exhaustion differs from disk-capacity exhaustion.
+- [ ] I can use `lsblk`, `df -h`, `df -i`, `du`, `findmnt` and `blkid` to inspect storage.
+- [ ] I can follow the `df` → `du` investigation sequence without deleting files blindly.
