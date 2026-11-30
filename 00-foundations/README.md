@@ -12,6 +12,8 @@ The operating-system and network knowledge expected across Cloud, DevOps, SRE an
 
 ## Topics
 - Linux architecture, boot, filesystem, permissions, users and groups.
+- Storage foundations: disks, partitions, filesystems, mount points, inodes and capacity/inode inspection.
+- Upcoming Linux lessons: hard vs symbolic links; `su` and session identity; `uname`/`uptime` and load averages; SSH/SCP; safe shutdown/reboot; memory and swap.
 - Processes, threads, signals, systemd, services, logs and scheduling.
 - CPU, memory, swap, storage, inodes, I/O and kernel troubleshooting.
 - DNS, IP addressing, CIDR, routing, ARP, ICMP, TCP, UDP and ports.
