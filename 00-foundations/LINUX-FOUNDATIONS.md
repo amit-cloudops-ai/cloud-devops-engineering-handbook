@@ -1212,7 +1212,6 @@ dpkg -L PACKAGE
 
 This chapter deliberately stops at the topics covered so far. The following Linux topics remain for future lessons and must not be marked complete yet:
 
-- Disk capacity, partitions, filesystems, inodes, mounts, `df`, `du`, `lsblk`, `blkid`.
 - RAM, swap, virtual memory, OOM killer and deeper CPU/load analysis.
 - Log rotation, syslog, persistent journaling, kernel messages and structured application logging.
 - Networking: interfaces, IP addresses, routes, DNS, ports, sockets, HTTP/TLS, firewall and SSH.
