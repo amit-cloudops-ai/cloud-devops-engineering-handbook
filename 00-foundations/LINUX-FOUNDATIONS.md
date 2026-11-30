@@ -1109,13 +1109,28 @@ Look for configuration errors, permission problems, port conflicts, missing depe
 ### Identity and environment
 
 ```bash
+who
 whoami
 id
 groups
 uname -a
+uptime
 cat /etc/os-release
 pwd
 ps -p 1 -o comm=
+```
+
+### Storage inspection (introduced; practical lab pending)
+
+```bash
+lsblk
+df -h
+df -i
+du -sh DIRECTORY
+du -h --max-depth=1 DIRECTORY
+findmnt
+findmnt /
+sudo blkid
 ```
 
 ### Navigation and file operations
@@ -1210,14 +1225,169 @@ dpkg -L PACKAGE
 
 ## 16. What is not completed yet
 
-This chapter deliberately stops at the topics covered so far. The following Linux topics remain for future lessons and must not be marked complete yet:
+This chapter distinguishes concepts introduced from skills demonstrated in a lab. The following topics remain for future lessons and must not be marked complete yet:
 
+- Storage practical work: inspect the actual WSL block-device/filesystem layout and interpret `lsblk`, `df`, `du`, `df -i`, `findmnt` and `blkid`; study partitions, filesystem creation, mounting/unmounting, UUID-based mounts and `/etc/fstab`. Introductory concepts and command purposes have been explained, but the assigned command exercise has not been verified.
+- Hard links and symbolic (soft) links: inode relationships, link counts, relative/absolute symlink targets, `ln`, `ln -s`, `readlink` and safe deletion behaviour.
+- User switching and session identity: `su`, `su -`, `who`, `whoami`, `id`, login shells and the distinction from `sudo`. Only a short comparison has been introduced; practical switching remains.
+- Host identity and runtime: `uname`, `uptime` and load-average interpretation. The basic command distinction has been introduced; practical interpretation remains.
+- Remote administration: SSH into an EC2/Linux instance, key-based authentication, host verification, remote commands and SCP file transfer. SSH has been introduced conceptually; practical connection and transfer remain.
+- Safe shutdown/reboot administration: `shutdown`, `reboot`, `systemctl reboot/poweroff`, and the difference between guest OS actions and AWS EC2 stop/reboot/terminate operations.
 - RAM, swap, virtual memory, OOM killer and deeper CPU/load analysis.
 - Log rotation, syslog, persistent journaling, kernel messages and structured application logging.
-- Networking: interfaces, IP addresses, routes, DNS, ports, sockets, HTTP/TLS, firewall and SSH.
+- Networking: interfaces, IP addresses, routes, DNS, ports, sockets, HTTP/TLS and firewall.
 - Bash scripting: variables, quoting, exit codes, conditions, loops, functions, arrays, traps and safe automation.
 - Scheduling with cron and systemd timers.
 - Advanced permissions: umask, ACLs, special permission bits and SELinux/AppArmor.
 - Practical end-to-end labs, independent troubleshooting and interview validation.
 
 **Exit standard:** Explain the concept, predict command behaviour, run it in a safe lab, interpret output, diagnose a failure and answer follow-up questions without relying on notes.
+
+
+---
+
+## 17. Storage foundations — introductory lesson
+
+> **Status:** The concepts and command purposes below have been explained. The read-only WSL inspection exercise is assigned but its output has not yet been reviewed. This is not a completed storage lab.
+
+### Explain it like you're five
+
+Imagine a large cupboard:
+
+- A **disk** is the whole cupboard.
+- A **partition** is one section inside it.
+- A **filesystem** is the organisation system that manages files and folders.
+- A **mount point** is the directory through which you access that filesystem.
+- An **inode** is a file's information record: it stores metadata and references to the file's data blocks.
+
+### Storage layers
+
+```text
+Storage device (disk / virtual volume)
+              |
+              v
+        Partition (optional)
+              |
+              v
+          Filesystem
+              |
+              v
+       Mounted at a directory
+              |
+              v
+       Files and directories
+```
+
+A disk can contain one or more partitions. A filesystem can be created on a partition or, in some layouts, directly on a block device or logical volume. Linux makes a filesystem accessible by mounting it into the single directory tree. Examples include an SSD/HDD in a workstation and an EBS volume attached to an AWS EC2 instance.
+
+### Vocabulary
+
+| Term | Meaning |
+|---|---|
+| Disk / block device | Physical or virtual storage device exposed to the OS |
+| Partition | Logical region of a partitioned block device |
+| Filesystem | Data structures and rules used to organise files and directories |
+| Mount | Attach a filesystem to the Linux directory tree |
+| Mount point | Directory where a filesystem becomes accessible |
+| Inode | Filesystem object metadata and references to file data blocks |
+| UUID | Filesystem identifier useful for stable device identification |
+
+Common filesystem names include ext4, XFS, Btrfs, FAT32 and NTFS. Their capabilities and suitability differ; do not assume every Linux system uses ext4.
+
+### Inodes: the important detail
+
+An inode commonly records file type, permissions, owner/group IDs, size, timestamps and references to data blocks. The filename itself is not stored in the inode. A directory entry maps a filename to an inode number.
+
+```text
+Directory entry: "report.txt"
+          |
+          v
+      inode number
+          |
+          +--> metadata (owner, mode, size, timestamps)
+          |
+          +--> references to data blocks
+```
+
+A filesystem can run out of available inodes while still having free data capacity. Byte capacity and inode capacity are separate resources.
+
+### Inspection commands introduced
+
+| Command | What question it answers |
+|---|---|
+| `lsblk` | Which block devices and partitions are visible, and where are they mounted? |
+| `df -h` | How much space is used and available on mounted filesystems? |
+| `du -sh DIRECTORY` | How much disk space does this directory tree use? |
+| `du -h --max-depth=1 DIRECTORY` | Which immediate subdirectories account for usage? |
+| `df -i` | How many inodes are used and available? |
+| `findmnt` | Which filesystems are mounted, and at which paths? |
+| `blkid` | What filesystem types, UUIDs and labels are detected on block devices? |
+
+```bash
+lsblk
+df -h
+df -i
+du -sh /var/log
+du -h --max-depth=1 /var
+findmnt /
+sudo blkid
+```
+
+These are inspection commands. Output varies between WSL, a VM and a cloud instance. Some device metadata may require elevated privileges.
+
+### Disk-capacity troubleshooting sequence
+
+If a server alert reports 95% filesystem usage:
+
+1. Run `df -h` to identify which mounted filesystem is nearly full.
+2. Inspect that filesystem's directory tree with `du`, using the relevant mount path.
+3. Narrow the search one directory level at a time.
+4. Identify the cause: logs, backups, application data, caches or another workload.
+5. Choose a safe corrective action and verify the result with `df -h`.
+
+If file creation fails while byte capacity appears available, inspect inode usage with `df -i`. Do not blindly delete files from production; first identify their owner, purpose, retention requirement and whether a process is actively using them.
+
+### Assigned read-only WSL inspection exercise
+
+Run these commands in Ubuntu WSL and share the output for interpretation. They inspect; they do not format, partition or delete storage.
+
+```bash
+echo "===== SYSTEM ====="
+uname -a
+echo "===== BLOCK DEVICES ====="
+lsblk
+echo "===== FILESYSTEM SPACE ====="
+df -h
+echo "===== INODE USAGE ====="
+df -i
+echo "===== ROOT MOUNT ====="
+findmnt /
+echo "===== HOME DIRECTORY USAGE ====="
+du -h --max-depth=1 /home 2>/dev/null
+```
+
+Do not run `mkfs`, `fdisk`, `parted`, `wipefs` or destructive partition/mount commands as part of this exercise.
+
+### Troubleshooting question introduced
+
+An EC2 server reports 95% disk utilisation. To identify which directory is consuming the most storage, `du -h --max-depth=1 /` is the direct directory-usage command. In a real investigation, first use `df -h` to identify the full filesystem, then run `du` against that filesystem's mount path. `lsblk` describes block-device layout; `blkid` describes filesystem metadata.
+
+## 18. Quick command comparison: identity and host information
+
+These commands were introduced as a short comparison; practical output interpretation is still pending.
+
+| Command | Purpose |
+|---|---|
+| `who` | Lists logged-in sessions known to the system, commonly including terminal and login time |
+| `whoami` | Prints the effective username of the current process |
+| `uname -a` | Prints kernel and machine information |
+| `uptime` | Prints current time, uptime, logged-in user count and load averages |
+
+```bash
+who
+whoami
+uname -a
+uptime
+```
+
+Analogy: `who` asks "Who is in the building?"; `whoami` asks "Which identity am I using right now?". `uname` describes kernel/system identity; `uptime` describes how long the system has been running and reports load averages.
