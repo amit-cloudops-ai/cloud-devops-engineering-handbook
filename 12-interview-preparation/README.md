@@ -5,6 +5,7 @@ Prepare by role while building from shared fundamentals.
 ## Foundations practice: SDLC and Linux
 - [SDLC interview question bank](sdlc-interview-questions.md) — 56 questions from fundamentals through applied scenarios.
 - [SDLC study notes](../00-foundations/SDLC.md).
+- [Agentic SDLC roadmap](../10-agentic-devops/AGENTIC-SDLC-ROADMAP.md) — planned curriculum; not yet taught or assessed.
 - [Linux foundations interview questions](linux-foundations-interview-questions.md) — 76 questions and 15 troubleshooting scenarios limited to the Linux topics studied so far.
 - [Linux foundations notes](../00-foundations/LINUX-FOUNDATIONS.md).
 - [Daily Linux command practice](../00-foundations/LINUX-DAILY-COMMAND-PRACTICE.md).
