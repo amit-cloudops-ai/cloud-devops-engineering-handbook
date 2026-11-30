@@ -26,6 +26,7 @@ This is the competency inventory for the roles targeted by this handbook. It is 
 - [ ] Compare Waterfall, V-Model, Agile, Iterative, Incremental, Spiral, RAD and Prototype models
 - [ ] Distinguish Agile from Scrum/Kanban; iterative from incremental; verification from validation
 - [ ] Map DevOps, CI/CD and DevSecOps practices across the lifecycle
+- [ ] Explain Agentic SDLC and compare traditional SDLC, AI-assisted SDLC and agentic workflows; identify human approval and governance gates
 - [ ] Trace a code change through build, test, artifact promotion, deployment, health checks and rollback
 
 **Study notes:** [SDLC foundations](00-foundations/SDLC.md) · **Interview drill:** [SDLC question bank](12-interview-preparation/sdlc-interview-questions.md)
