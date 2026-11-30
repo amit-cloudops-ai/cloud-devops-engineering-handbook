@@ -1,6 +1,6 @@
 # Linux Foundations — Interview Questions and Troubleshooting Scenarios
 
-> **Scope:** Questions are limited to the Linux topics covered in the current foundations lessons and the user's earlier Foundation notes. Disk/memory deep dives, Linux networking, SSH and full Bash scripting are intentionally excluded until those topics are taught.
+> **Scope:** Questions are limited to the Linux topics introduced in the foundations lessons and the user's earlier Foundation notes. Introductory disk/partition/filesystem/mount/inode concepts are now included; practical storage verification is pending. Memory deep dives, Linux networking, SSH/SCP and full Bash scripting remain excluded until taught.
 
 ## How to practise
 
@@ -123,6 +123,16 @@ Review scores 0–1 the same day. Re-test weak questions after 24–72 hours.
 75. How would you inspect a package's version, repository source and dependencies?
 76. What can cause unmet dependency errors? Which diagnostic commands would you run?
 
+## I. Storage foundations — introductory concepts (practical verification pending)
+
+77. Distinguish a disk, partition, filesystem and mount point.
+78. What does mounting a filesystem mean in Linux?
+79. What information is stored in an inode, and where is the filename-to-inode mapping stored?
+80. How can a filesystem run out of inodes while still having free disk capacity?
+81. Compare the purpose of `lsblk`, `df -h`, `du`, `df -i`, `findmnt` and `blkid`.
+82. An EC2 filesystem is 95% full. Why should you inspect `df -h` before using `du` to locate the large directory?
+83. What is a UUID, and why can it be useful when identifying a filesystem?
+
 ---
 
 ## H. Scenario-based troubleshooting
@@ -197,9 +207,9 @@ What could explain the difference between a package being installed and a comman
 
 ### Scenario 12 — Disk is filling with logs (foundations-level)
 
-You suspect a log file is growing quickly. Which commands already covered can help inspect its latest content and identify error repetition? Which deeper disk-capacity commands remain to be learned?
+You suspect a log file is growing quickly. Which commands can inspect recent content and identify repeated errors? Which storage commands help establish whether the filesystem itself is nearly full?
 
-**Evidence to seek:** `tail`, `grep`, `wc`, log patterns. State clearly that `df`/`du` and log rotation are future topics in this curriculum.
+**Evidence to seek:** `tail`, `grep`, `wc`, `df -h` and `du`. Log rotation and deeper capacity management remain future topics.
 
 ### Scenario 13 — Wrong file copied during deployment
 
@@ -218,6 +228,12 @@ A developer has been added to a group but still cannot write to a shared directo
 A learner tries `systemctl status nginx` in WSL and gets an error. What should they check before changing configuration?
 
 **Evidence to seek:** PID 1 via `ps -p 1 -o comm=`, whether systemd is enabled in the distro, and whether the expected service manager is available.
+
+### Scenario 16 — EC2 filesystem usage reaches 95%
+
+An EC2 instance reports that a mounted filesystem is nearly full. Explain the order in which you would use `df -h` and `du` to identify the affected filesystem and the directory consuming the most space. How would you check whether inode exhaustion is also involved?
+
+**Evidence to seek:** `df -h` to identify the full mount, `du` against the relevant mount path, and `df -i` to inspect inode utilisation. Do not delete files until their purpose and retention requirements are understood.
 
 ---
 
