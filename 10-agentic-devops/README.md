@@ -3,6 +3,7 @@
 Study how tool-using AI agents can support cloud and infrastructure operations. Agents should augment deterministic engineering controls, not bypass them.
 
 ## Topics
+- [Agentic SDLC roadmap](AGENTIC-SDLC-ROADMAP.md) — planned study module connecting AI agents to all seven SDLC stages, with human oversight, evaluation and security gates. This is a roadmap, not completed study notes.
 - [Agent architecture](agent-architecture/README.md): state, planning, tools and bounded execution.
 - [Tool calling](tool-calling/README.md): schemas, validation, authorization and idempotency.
 - [Evaluations](evaluations/README.md): quality, safety and regression testing.
