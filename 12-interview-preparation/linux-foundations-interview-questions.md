@@ -223,7 +223,7 @@ A learner tries `systemctl status nginx` in WSL and gets an error. What should t
 
 ## Daily revision
 
-Use [Linux Daily Command Practice](../00-foundations/LINUX-DAILY-COMMAND-PRACTICE.md) for the 15–20 minute command routine.
+Use [Linux Daily Command Practice](../00-foundations/LINUX-DAILY-COMMAND-PRACTICE.md) for the 15–20 minute command routine and the read-only storage inspection drill. Storage questions 77–83 cover concepts introduced in the latest lesson; they are not evidence of practical mastery.
 
 Use [SDLC interview practice](sdlc-interview-questions.md) for the lifecycle topic. Do not mix unstudied Linux topics into this question set until the relevant lessons are complete.
 
