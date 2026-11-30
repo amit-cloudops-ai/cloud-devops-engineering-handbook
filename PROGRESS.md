@@ -10,8 +10,8 @@ The initial baseline is based on the existing project history and prior tracker 
 
 | Topic | Status | Evidence / link | Next action |
 |---|---|---|---|
-| SDLC and software delivery lifecycle | Learning | Study notes expanded with beginner-first diagrams, glossary and e-portfolio mapping; 56-question bank exists. No unaided assessment recorded yet. | Map a real project to all seven stages; complete model comparison and 15-question oral drill |
-| Linux and OS | Learning | Linux foundations chapter, command-practice routine and topic-limited interview/scenario bank added. Concepts covered through APT; practical verification is still pending. | Run the safe command lab; complete permission/process/service/package drills; continue with storage, memory, logs and networking |
+| SDLC and software delivery lifecycle | Learning | Study notes expanded with beginner-first diagrams, glossary and e-portfolio mapping; 56-question bank exists. No unaided assessment recorded yet. Agentic SDLC is indexed as a planned module, not completed study. | Map a real project to all seven stages; complete model comparison and 15-question oral drill; then study the Agentic SDLC roadmap |
+| Linux and OS | Learning | Linux foundations chapter, command-practice routine and topic-limited interview/scenario bank added. Introductory storage concepts and inspection commands plus `who`/`whoami` and `uname`/`uptime` comparisons are documented; practical output review is pending. | Run the read-only storage inspection; then study links, user switching, SSH/SCP, safe shutdown/reboot, memory, logs and networking |
 | Networking | Not started | No current assessment recorded | LAB-NET-01: DNS, TCP, HTTP/TLS and packet path |
 | Git and GitHub | Learning | Existing GitHub project and branch workflows | Conflict resolution and recovery |
 | Bash | Learning | Existing scripting practice | Tested operational script |
