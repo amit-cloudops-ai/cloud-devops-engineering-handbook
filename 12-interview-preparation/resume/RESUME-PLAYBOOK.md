@@ -136,7 +136,8 @@ You are a resume editor, not an author. The facts belong to Amit.
 \sect{EDUCATION}
 \entry{National Institute of Technology Karnataka (NITK), Surathkal}{Surathkal, Karnataka}{Bachelor of Technology in Metallurgical and Materials Engineering}{}
 \begin{bul}
-\item Reduced administrative response time by 40\% through 5 process improvements as Class Representative, liaising between 60+ students and 15 faculty.
+\item Reduced administrative response time by 40\% by implementing 5 process improvements while representing 60+ students and coordinating communication with 15 faculty.
+\item Managed production and event execution for ENGINEER 2024 with a 15-member team and a budget exceeding Rs. 40 lakh, supporting a technical festival attended by 2,000+ participants.
 \end{bul}
 
 \gap
