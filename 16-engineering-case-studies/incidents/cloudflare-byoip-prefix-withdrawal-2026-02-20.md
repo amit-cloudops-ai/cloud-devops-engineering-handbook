@@ -104,6 +104,10 @@ These are analysis conclusions derived from the source, not quotations from Clou
 - Cloudflare's report distinguishes immediate mitigation from longer-term Code Orange work. Preserve those status distinctions.
 - Do not infer customer counts, financial loss, exact traffic volumes, or internal team blame. The primary report does not provide them.
 
+## Later Cloudflare resilience update
+
+On 1 May 2026, Cloudflare published that its broader **Code Orange: Fail Small** initiative was complete. The company described health-mediated progressive rollout for many internal configuration changes, real-time health monitoring and automated rollback through Snapstone, revised break-glass pathways, and an internal Engineering Codex. This is relevant follow-up context, but it does not independently prove that every corrective action listed in the February BYOIP incident report was completed in exactly the proposed form. Source: [Code Orange: Fail Small is complete](https://blog.cloudflare.com/code-orange-fail-small-complete/).
+
 ## LinkedIn editorial angles
 
 **Recommended format:** Breakdown (Authority), from the 10-format reference library.
