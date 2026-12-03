@@ -21,6 +21,10 @@ For each incident:
 
 Use [the incident template](../templates/incident-template.md). Avoid blame-oriented narratives; focus on system conditions and actionable learning.
 
+## Completed case studies
+
+- [Cloudflare BYOIP prefix withdrawal — 20 February 2026](incidents/cloudflare-byoip-prefix-withdrawal-2026-02-20.md) — a scheduled cleanup task queried an API with an empty filter value, causing all BYOIP prefixes to be returned and approximately 1,100 prefixes to be withdrawn before the task was stopped. The report documents a 6-hour-7-minute incident affecting a subset of BYOIP customers.
+
 ## Initial analysis backlog
 
 | ID | Study | Questions to answer |
